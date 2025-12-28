@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoDaddy SPF Record Setup - Detailed Guide</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; }
+        .step { background: #f8f9fa; padding: 20px; margin: 20px 0; border-left: 5px solid #007cba; border-radius: 5px; }
+        .screenshot { border: 2px solid #ddd; border-radius: 8px; margin: 15px 0; padding: 10px; background: #f9f9f9; text-align: center; }
+        .warning { background: #fff3cd; padding: 15px; border: 1px solid #ffeaa7; border-radius: 5px; margin: 15px 0; }
+        .success { background: #d4edda; padding: 15px; border: 1px solid #c3e6cb; border-radius: 5px; margin: 15px 0; }
+        .error { background: #f8d7da; padding: 15px; border: 1px solid #f5c6cb; border-radius: 5px; margin: 15px 0; }
+        code { background: #f4f4f4; padding: 3px 8px; border-radius: 4px; font-family: monospace; font-weight: bold; }
+        .godaddy { background: #00a4a6; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; display: inline-block; margin: 10px 0; }
+        .highlight { background: #ffeb3b; padding: 2px 5px; border-radius: 3px; }
+        .button-description { background: #e3f2fd; padding: 10px; border-left: 4px solid #2196f3; margin: 10px 0; }
+        .field-example { background: #f1f8e9; padding: 15px; border: 1px solid #4caf50; border-radius: 5px; margin: 10px 0; }
+        ol { counter-reset: step-counter; }
+        ol li { counter-increment: step-counter; margin: 15px 0; padding: 10px; background: #fff; border-left: 3px solid #007cba; }
+        ol li::marker { content: "Step " counter(step-counter) ": "; font-weight: bold; color: #007cba; }
+    </style>
+</head>
+<body>
+    <h1>🔧 GoDaddy SPF Record Setup - Complete Guide</h1>
+    
+    <div class="error">
+        <h3>⚠️ Why This Is Critical:</h3>
+        <p>Without the SPF record, Gmail and other email providers will <strong>reject emails</strong> from your domain as <strong>"unauthenticated"</strong>. This is exactly why you got the delivery failure!</p>
+    </div>
+
+    <div class="success">
+        <h3>🎯 What SPF Does:</h3>
+        <ul>
+            <li><strong>Authenticates your domain:</strong> Tells Gmail that GoDaddy servers are authorized to send emails for leprestigemall.com</li>
+            <li><strong>Prevents spam:</strong> Stops others from spoofing your domain</li>
+            <li><strong>Improves delivery:</strong> Emails reach inbox instead of spam folder</li>
+        </ul>
+    </div>
+
+    <h2>📋 Step-by-Step Instructions:</h2>
+
+    <div class="step">
+        <h3>Step 1: Login to GoDaddy</h3>
+        <ol>
+            <li>Go to <a href="https://dcc.godaddy.com" target="_blank" class="godaddy">🔗 GoDaddy Domain Control Center</a></li>
+            <li>Enter your GoDaddy username and password</li>
+            <li>Click <strong>"Sign In"</strong></li>
+        </ol>
+        
+        <div class="screenshot">
+            <h4>What You'll See:</h4>
+            <p>🖥️ <strong>GoDaddy Login Page</strong></p>
+            <p>Look for: Username field, Password field, "Sign In" button</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 2: Navigate to DNS Management</h3>
+        <ol>
+            <li>After logging in, you'll see the main dashboard</li>
+            <li>Look for <strong>"My Products"</strong> in the top menu or sidebar</li>
+            <li>Click on <strong>"My Products"</strong></li>
+            <li>Find the section labeled <strong>"Domains"</strong> or <strong>"All Products and Services"</strong></li>
+            <li>Look for your domain: <code>leprestigemall.com</code></li>
+        </ol>
+        
+        <div class="screenshot">
+            <h4>What You'll See:</h4>
+            <p>🖥️ <strong>My Products Page</strong></p>
+            <p>Look for: A list of your domains, leprestigemall.com should be listed</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 3: Access DNS Settings</h3>
+        <ol>
+            <li>Find <code>leprestigemall.com</code> in your domain list</li>
+            <li>Next to the domain name, look for a <strong>"DNS"</strong> button or link</li>
+            <li>If you don't see "DNS", look for:
+                <ul>
+                    <li><strong>"Manage"</strong> button</li>
+                    <li><strong>"Settings"</strong> option</li>
+                    <li>Three dots menu (<strong>⋯</strong>)</li>
+                </ul>
+            </li>
+            <li>Click on <strong>"DNS"</strong> or <strong>"Manage DNS"</strong></li>
+        </ol>
+        
+        <div class="button-description">
+            <h4>🔍 Can't Find DNS Button?</h4>
+            <p>Alternative path: Click <strong>"Manage"</strong> next to your domain → Look for <strong>"DNS"</strong> tab → Click <strong>"Manage Zones"</strong></p>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 4: Open DNS Records</h3>
+        <ol>
+            <li>You should now be in the DNS management area for leprestigemall.com</li>
+            <li>Look for existing DNS records (A, CNAME, MX records will be shown)</li>
+            <li>Find the button to add a new record:
+                <ul>
+                    <li><strong>"Add Record"</strong></li>
+                    <li><strong>"+ Add"</strong></li>
+                    <li><strong>"Add New Record"</strong></li>
+                </ul>
+            </li>
+            <li>Click the <strong>"Add Record"</strong> button</li>
+        </ol>
+        
+        <div class="screenshot">
+            <h4>What You'll See:</h4>
+            <p>🖥️ <strong>DNS Records Table</strong></p>
+            <p>Look for: Existing records like "@" A record, "www" CNAME, MX records, and an "Add" button</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 5: Create TXT Record</h3>
+        <ol>
+            <li>A popup or form will appear for adding a new record</li>
+            <li>Look for <strong>"Record Type"</strong> or <strong>"Type"</strong> dropdown</li>
+            <li>Select <strong>"TXT"</strong> from the dropdown</li>
+            <li>This will reveal additional fields for the TXT record</li>
+        </ol>
+        
+        <div class="field-example">
+            <h4>📝 Record Type Selection:</h4>
+            <p><strong>Type:</strong> <code>TXT</code> <span class="highlight">← Select this option</span></p>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 6: Fill in SPF Record Details</h3>
+        <p>Now you need to fill in the specific fields. Here's exactly what to enter:</p>
+        
+        <h4>Field 1: Name/Host</h4>
+        <ol>
+            <li>Look for field labeled: <strong>"Name"</strong>, <strong>"Host"</strong>, or <strong>"Subdomain"</strong></li>
+            <li>Enter: <code>@</code></li>
+            <li><strong>Important:</strong> If the field already shows "@" or is pre-filled, leave it as is</li>
+            <li>If there's no field or it's blank, just type: <code>@</code></li>
+        </ol>
+        
+        <h4>Field 2: Value/Data</h4>
+        <ol>
+            <li>Look for field labeled: <strong>"Value"</strong>, <strong>"Data"</strong>, or <strong>"Text"</strong></li>
+            <li>Copy and paste this <strong>exactly</strong>: <code>v=spf1 include:secureserver.net ~all</code></li>
+            <li><strong>Double-check:</strong> Make sure there are no extra spaces or characters</li>
+        </ol>
+        
+        <h4>Field 3: TTL (if shown)</h4>
+        <ol>
+            <li>Look for <strong>"TTL"</strong> field</li>
+            <li>If present, leave it as default (usually 1 hour or 3600 seconds)</li>
+            <li>If you can change it, set it to <code>3600</code></li>
+        </ol>
+        
+        <div class="field-example">
+            <h4>✅ Complete SPF Record:</h4>
+            <p><strong>Type:</strong> <code>TXT</code></p>
+            <p><strong>Name:</strong> <code>@</code></p>
+            <p><strong>Value:</strong> <code>v=spf1 include:secureserver.net ~all</code></p>
+            <p><strong>TTL:</strong> <code>3600</code> (if required)</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 7: Save the Record</h3>
+        <ol>
+            <li>Double-check all the values you entered</li>
+            <li>Look for the save button:
+                <ul>
+                    <li><strong>"Save"</strong></li>
+                    <li><strong>"Add Record"</strong></li>
+                    <li><strong>"Create"</strong></li>
+                    <li><strong>"Submit"</strong></li>
+                </ul>
+            </li>
+            <li>Click the save button</li>
+            <li>You should see a confirmation message</li>
+        </ol>
+        
+        <div class="success">
+            <h4>✅ Success Message:</h4>
+            <p>You should see something like: <em>"Record added successfully"</em> or <em>"DNS record created"</em></p>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 8: Verify the Record</h3>
+        <ol>
+            <li>After saving, you should see the new TXT record in your DNS records list</li>
+            <li>Look for a record with:
+                <ul>
+                    <li><strong>Type:</strong> TXT</li>
+                    <li><strong>Name:</strong> @ (or leprestigemall.com)</li>
+                    <li><strong>Value:</strong> v=spf1 include:secureserver.net ~all</li>
+                </ul>
+            </li>
+            <li>If you see this record, you're done!</li>
+        </ol>
+    </div>
+
+    <div class="warning">
+        <h3>⏱️ Propagation Time:</h3>
+        <ul>
+            <li><strong>Changes take time:</strong> DNS changes can take 15 minutes to 24 hours to fully propagate</li>
+            <li><strong>Start testing after:</strong> 15-30 minutes</li>
+            <li><strong>Full effect:</strong> May take up to 24 hours worldwide</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>🧪 Test Your SPF Record</h3>
+        <p>After 15-30 minutes, test if your SPF record is working:</p>
+        
+        <h4>Method 1: Online SPF Checker</h4>
+        <ol>
+            <li>Go to: <a href="https://www.whatismyip.com/spf-record-lookup/" target="_blank">SPF Record Lookup Tool</a></li>
+            <li>Enter: <code>leprestigemall.com</code></li>
+            <li>Click "Check SPF Record"</li>
+            <li>You should see: <code>v=spf1 include:secureserver.net ~all</code></li>
+        </ol>
+        
+        <h4>Method 2: Test Contact Form</h4>
+        <ol>
+            <li>Wait 30 minutes after adding the record</li>
+            <li>Try your contact form</li>
+            <li>Check if email reaches <code>inampathan0000000@gmail.com</code> without delivery failures</li>
+        </ol>
+    </div>
+
+    <div class="error">
+        <h3>🚨 Troubleshooting Common Issues:</h3>
+        
+        <h4>Can't Find DNS Settings?</h4>
+        <ul>
+            <li><strong>Domain not in your account:</strong> Check if domain is actually registered with GoDaddy</li>
+            <li><strong>Permissions issue:</strong> Make sure you're logged into the correct GoDaddy account</li>
+            <li><strong>Domain forwarded:</strong> If domain is forwarded, DNS might be managed elsewhere</li>
+        </ul>
+        
+        <h4>Can't Add TXT Record?</h4>
+        <ul>
+            <li><strong>Existing SPF record:</strong> Check if there's already a TXT record with SPF data - edit it instead</li>
+            <li><strong>Validation errors:</strong> Make sure SPF syntax is exactly: <code>v=spf1 include:secureserver.net ~all</code></li>
+            <li><strong>Account limitations:</strong> Some basic accounts might have DNS editing restrictions</li>
+        </ul>
+        
+        <h4>Still Getting Email Failures?</h4>
+        <ul>
+            <li><strong>Wait longer:</strong> DNS propagation can take up to 24 hours</li>
+            <li><strong>Check DKIM:</strong> You might also need DKIM authentication</li>
+            <li><strong>Contact GoDaddy:</strong> Their support can help with email authentication setup</li>
+        </ul>
+    </div>
+
+    <div class="success">
+        <h3>🎉 After SPF Record is Active:</h3>
+        <ul>
+            <li>✅ Gmail will accept emails from your domain</li>
+            <li>✅ No more "unauthenticated sender" errors</li>
+            <li>✅ Better email deliverability</li>
+            <li>✅ Professional email system working</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3>📞 Need Help?</h3>
+        <p>If you get stuck:</p>
+        <ul>
+            <li><strong>GoDaddy Support:</strong> Chat or call GoDaddy support and say "I need to add an SPF record for email authentication"</li>
+            <li><strong>Screenshot issues:</strong> Take a screenshot of what you see and describe where you're stuck</li>
+            <li><strong>Alternative method:</strong> Ask GoDaddy support to add the SPF record for you</li>
+        </ul>
+        
+        <div class="field-example">
+            <h4>📧 Tell GoDaddy Support:</h4>
+            <p><em>"I need to add an SPF TXT record for leprestigemall.com with the value: v=spf1 include:secureserver.net ~all"</em></p>
+        </div>
+    </div>
+
+    <h2>🔗 Quick Links:</h2>
+    <p><a href="https://dcc.godaddy.com" target="_blank" class="godaddy">🔗 GoDaddy Domain Control Center</a></p>
+    <p><a href="contact.php" style="background: #28a745; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; display: inline-block;">🧪 Test Contact Form</a></p>
+    <p><a href="email_debug.php" style="background: #007cba; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; display: inline-block;">📊 Check Email Status</a></p>
+</body>
+</html>

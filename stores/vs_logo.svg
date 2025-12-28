@@ -1,0 +1,6 @@
+<svg width="120" height="80" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+  <rect width="120" height="80" fill="#FF1493"/>
+  <text x="40" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="white">V</text>
+  <text x="80" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="white">S</text>
+  <text x="60" y="60" font-family="Arial, sans-serif" font-size="8" font-weight="normal" text-anchor="middle" fill="white">Victoria's Secret</text>
+</svg>
